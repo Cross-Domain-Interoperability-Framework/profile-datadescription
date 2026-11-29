@@ -106,7 +106,11 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:uses
 
-- Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdi:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm
+- Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents, and nothing else: a RepresentedVariable is not a legal value. To link the variable to a RepresentedVariable, use cdif:isDefinedBy_RepresentedVariable. type: array of string or cdifConceptOrTerm
+
+### cdif:isDefinedBy_RepresentedVariable
+
+- The RepresentedVariable this InstanceVariable instantiates, typically one defined for the CDIF Data Structure profile. An object reference only (`@id`, nothing else): the represented-variable-level properties are defined once on the RepresentedVariable, so when this property is present the InstanceVariable may **not** also declare cdi:takesSubstantiveValuesFrom, cdi:takesSentinelValuesFrom, cdif:hasIntendedDataType, cdif:describedUnitOfMeasure, cdif:unitOfMeasureKind, cdi:measures, cdif:externalDefinition, cdif:uses_Concept or cdif:definition. type: object reference
 
 ### cdif:function
 
