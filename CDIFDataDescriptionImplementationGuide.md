@@ -44,9 +44,13 @@ An instance document that includes this profile must declare conformance:
 
 ```json
 "schema:subjectOf": {
-  "@type": ["schema:CreativeWork"], "schema:additionalType":["dcat:CatalogRecord"],
+  "@id": "https://example.org/metadata/record-1",
+  "@type": ["schema:Dataset"],
+  "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+  "schema:about": {"@id": "https://example.org/dataset/1"},
   "dcterms:conformsTo": [
-    "https://w3id.org/cdif/data_description/2.0"
+    {"@id": "https://w3id.org/cdif/core/2.0"},
+    {"@id": "https://w3id.org/cdif/data_description/2.0"}
   ]
 }
 ```
