@@ -85,7 +85,7 @@
       "schema:url": "https://example.org/datasets/ocean-temp-2025/variables/sea_water_temperature",
       "schema:identifier": "ex:dataset/oceanTemp2025/var/seaWaterTemp",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "sea_water_temperature"
@@ -138,7 +138,7 @@
       "schema:minValue": 0,
       "schema:maxValue": 5000,
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Dimension",
       "cdif:name": [
         "measurement_depth"
@@ -160,7 +160,7 @@
         "station_id"
       ],
       "cdif:physicalDataType": "xsd:string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:name": [
         "station_id"
@@ -179,7 +179,7 @@
         "qc_flag"
       ],
       "cdif:physicalDataType": "xsd:integer",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#integer",
+      "cdi:intendedDataType": "xsd:integer",
       "cdif:role": "Attribute",
       "cdif:name": [
         "qc_flag"
