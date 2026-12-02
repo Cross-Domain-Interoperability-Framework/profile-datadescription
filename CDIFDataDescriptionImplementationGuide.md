@@ -138,7 +138,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:qualifies
 
-- reference to an instance variable defined for this dataset. This property only applies if the role is 'Attribute'. type: object reference 
+- reference to an instance variable defined for this dataset. Required when cdif:role is 'Attribute'; should not be used otherwise. type: object reference 
 
 ### cdi:takesSentinelValuesFrom
 
