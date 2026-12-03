@@ -8,7 +8,7 @@
   - [schema:Dataset](#schemadataset)
 - [Properties added to schema:DataDownload](#properties-added-to-schemadatadownload)
 - [Classes added by this profile](#classes-added-by-this-profile)
-  - [cdif:InstanceVariable](#cdifinstancevariable)
+  - [cdi:InstanceVariable](#cdiinstancevariable)
   - [cdi:SentinelValueDomain, cdi:SubstantiveValueDomain](#cdisentinelvaluedomain-cdisubstantivevaluedomain)
   - [cdif:EnumerationDomain](#cdifenumerationdomain)
   - [cdif:Codelist](#cdifcodelist)
@@ -54,7 +54,7 @@ An instance document that includes this profile must declare conformance:
   ]
 }
 ```
-and must include descriptions of variables using cdif:InstanceVariable.
+schema:variableMeasured is required but may be an empty array. A record whose schema:variableMeasured is non-empty must declare data_description/2.0 conformance as shown above, and each variable must be typed cdi:InstanceVariable.
 
 See also [graphical presentation of Data Description Profile](https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/cdif-uml-model/CDIFDataDescription/index.html)
 
@@ -92,9 +92,21 @@ Distribution-level characterization — properties describing the physical file(
 
 [^ Back to TOC](#table-of-contents)
 
-## cdif:InstanceVariable
+## cdi:InstanceVariable
 
 [^ Back to TOC](#table-of-contents)
+
+### @id
+
+- (Required) URI identifier for the variable; the target of cdif:formats_InstanceVariable references in physical mappings and of cdi:indexes references in keys. type: string
+
+### @type
+
+- (Required) must contain cdi:InstanceVariable, and schema:PropertyValue or schema:PropertyValueSpecification. Additional types may be included. type: array of string
+
+### schema:name
+
+- (Required) string label associated with the variable in the dataset serialization. type: string. The other schema:PropertyValue properties of a variable are described in the [Core profile PropertyValue table](https://github.com/Cross-Domain-Interoperability-Framework/profile-core/blob/main/CDIFCoreImplementationGuide.md#polymorphism-of-propertyvalue).
 
 ### cdif:physicalDataType
 
@@ -108,9 +120,9 @@ Distribution-level characterization — properties describing the physical file(
 
 - The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system)or needed (as in the case of broad agreement within the community of use [i.e., ISOcountry codes, currencies, etc. in SDMX]). Use cdi:describedUnitOfMeasure if there is a unit of measure definition from a published vocabulary that can be cited.  type: string
 
-### cdif:uses
+### cdif:uses_Concept
 
-- Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents, and nothing else: a RepresentedVariable is not a legal value. To link the variable to a RepresentedVariable, use cdif:isDefinedBy_RepresentedVariable. type: array of string or cdifConceptOrTerm
+- The concept(s) this variable measures or represents: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states. Not a link to a RepresentedVariable: to link the variable to a RepresentedVariable, use cdif:isDefinedBy_RepresentedVariable. Named cdif:uses until 2026-12-01. type: array of string or cdifConceptOrTerm
 
 ### cdif:isDefinedBy_RepresentedVariable
 
@@ -146,7 +158,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdi:takesSubstantiveValuesFrom
 
-- Specification of the set of valid, meaningful values for a variable. Might be an enumeration/controlled vocabulary, a numeric limit, or constraints on strings - e.g. length, regular expressions. Array of SubstantiveValueDomain or object reference to SubstantiveValueDomain
+- Specification of the set of valid, meaningful values for a variable. Might be an enumeration/controlled vocabulary, a numeric limit, or constraints on strings - e.g. length, regular expressions. A single SubstantiveValueDomain or object reference to a SubstantiveValueDomain (not an array).
 
 ## cdi:SentinelValueDomain, cdi:SubstantiveValueDomain
 
