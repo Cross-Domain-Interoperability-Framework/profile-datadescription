@@ -102,7 +102,7 @@
         "schema:inDefinedTermSet": "http://qudt.org/vocab/unit/"
       },
       "cdi:simpleUnitOfMeasure": "Cel",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/"
         },
