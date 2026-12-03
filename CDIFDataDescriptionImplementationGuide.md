@@ -9,14 +9,16 @@
 - [Properties added to schema:DataDownload](#properties-added-to-schemadatadownload)
 - [Classes added by this profile](#classes-added-by-this-profile)
   - [cdi:InstanceVariable](#cdiinstancevariable)
-  - [cdi:SentinelValueDomain, cdi:SubstantiveValueDomain](#cdisentinelvaluedomain-cdisubstantivevaluedomain)
+  - [cdif:SentinelValueDomain, cdif:SubstantiveValueDomain](#cdifsentinelvaluedomain-cdifsubstantivevaluedomain)
   - [cdif:EnumerationDomain](#cdifenumerationdomain)
   - [cdif:Codelist](#cdifcodelist)
-  - [cdif:ValueAndConceptDescription](#cdifvalueandconceptdescription)
+  - [cdi:ValueAndConceptDescription](#cdivalueandconceptdescription)
   - [cdi:Statistics](#cdistatistics)
   - [cdi:CategoryStatistics](#cdicategorystatistics)
+  - [cdi:Category](#cdicategory)
   - [cdi:StatisticsCollection](#cdistatisticscollection)
   - [cdifConceptOrTerm](#cdifconceptorterm)
+  - [cdifConceptOrTermOrString](#cdifconceptortermorstring)
   - [cdif:PhysicalMapping](#cdifphysicalmapping)
   - [cdif:TextMapping](#cdiftextmapping)
   - [cdif:LocatorMapping](#cdiflocatormapping)
@@ -54,6 +56,8 @@ An instance document that includes this profile must declare conformance:
   ]
 }
 ```
+A record conforming to several profiles lists every profile IRI in dcterms:conformsTo.
+
 schema:variableMeasured is required but may be an empty array. A record whose schema:variableMeasured is non-empty must declare data_description/2.0 conformance as shown above, and each variable must be typed cdi:InstanceVariable.
 
 See also [graphical presentation of Data Description Profile](https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/cdif-uml-model/CDIFDataDescription/index.html)
@@ -68,7 +72,7 @@ See also [graphical presentation of Data Description Profile](https://cross-doma
 
 A Data Description record adds the following properties on the root schema:Dataset class:
 
-### cdif:hasPrimaryKey
+### cdif:has_PrimaryKey
 
 - the value is an object reference to a cdif:Key, or an inline cdif:Key. The cdif:Key is an ordered set of cdi:InstanceVariables that uniquely identify a data instance. Each variable is named by a cdi:ComponentPosition wrapper carrying cdi:indexes (an `@id` reference to the variable -- an inline variable definition is **not** permitted) and cdi:value (the 1-based position in the key, default `1`). The cdif:Key object is a profile of the canonical DDI-CDI PrimaryKey structure. The DataStructure profile uses the same cdif:Key for its primary and foreign keys, but there the referenced variables are RepresentedVariables rather than InstanceVariables.
 
@@ -87,6 +91,20 @@ The DataDescription profile add **cdi:InstanceVariable** as a type for the schem
 ### cdif:hasPhysicalMapping
 
 Distribution-level characterization — properties describing the physical file(s) on `schema:distribution` (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. **Note on file-size properties.** Earlier drafts defined `cdif:fileSize` / `cdif:fileSizeUofM`; these have been removed. Use `schema:contentSize` (a **string**) on the distribution instead.
+
+### cdi:characterSet
+
+- The character set used in the distribution (e.g., UTF-8, ASCII). type: string
+
+A schema:DataDownload distribution should additionally be typed cdi:PhysicalDataSet or one of its subclasses, cdi:TabularTextDataSet or cdi:StructuredDataSet (not enforced by the JSON Schema). The two subclasses add the following.
+
+### cdi:TabularTextDataSet
+
+- A distribution whose @type also contains cdi:TabularTextDataSet is a delimited or fixed-width text file (CSV, TSV, fixed-width). It **requires** cdif:hasPhysicalMapping (per-field mappings are cdif:TextMapping), and exactly one of cdi:isDelimited / cdi:isFixedWidth must be present with the value true (if the other is present it must be false; the cdi:isDelimited default of true does not count, so a delimited file states `cdi:isDelimited: true`). Optional layout properties: cdi:arrayBase (integer, default 1), cdi:commentPrefix (string), cdi:delimiter (string), cdi:escapeCharacter (string), cdi:hasHeader (boolean, default true), cdi:headerIsCaseSensitive (boolean, default false), cdi:headerRowCount (integer, default 1), cdi:isDelimited (boolean), cdi:isFixedWidth (boolean), cdi:lineTerminator (array of string), cdi:nullSequence (string), cdi:quoteCharacter (string, default `"`), cdi:skipBlankRows (boolean, default false), cdi:skipDataColumns (integer, default 0), cdi:skipInitialSpace (boolean), cdi:skipRows (integer, default 0), cdi:tableDirection {Auto, Ltr, Rtl}, cdi:textDirection {Auto, Inherit, Ltr, Rtl}, cdi:treatConsecutiveDelimitersAsOne (boolean, default false), cdi:trim {Both, End, Neither, Start}.
+
+### cdi:StructuredDataSet
+
+- A distribution whose @type also contains cdi:StructuredDataSet is a structured (hierarchical) document such as XML or JSON. It may carry cdif:encoding, the character encoding / serialization of the document (e.g., utf-8, application/json; type: string). Its fields are located with cdif:LocatorMapping items in cdif:hasPhysicalMapping, or with index-based cdif:PhysicalMapping items.
 
 # Classes added by this profile
 
@@ -110,7 +128,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:physicalDataType
 
-- Identifier or name for the data type concept. A single value wherever it appears — on a variable(`cdi:InstanceVariable`) and on a physical mapping alike. The value may be a plain string (e.g. `"xsd:decimal"`)or a cdifConceptOrTerm. 
+- Identifier or name for the data type concept. A single value wherever it appears — on a variable(`cdi:InstanceVariable`) and on a physical mapping alike. The value may be a plain string (e.g. `"xsd:decimal"`)or a cdifConceptOrTerm. type: [cdifConceptOrTermOrString](#cdifconceptortermorstring)
 
 ### cdif:role
 
@@ -122,7 +140,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:uses_Concept
 
-- The concept(s) this variable measures or represents: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states. Not a link to a RepresentedVariable: to link the variable to a RepresentedVariable, use cdif:isDefinedBy_RepresentedVariable. Named cdif:uses until 2026-12-01. type: array of string or cdifConceptOrTerm
+- The concept(s) this variable measures or represents: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states. Not a link to a RepresentedVariable: to link the variable to a RepresentedVariable, use cdif:isDefinedBy_RepresentedVariable. Named cdif:uses until 2026-12-01. type: array of [cdifConceptOrTermOrString](#cdifconceptortermorstring)
 
 ### cdif:isDefinedBy_RepresentedVariable
 
@@ -130,11 +148,11 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:function
 
-- Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm
+- Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of [cdifConceptOrTermOrString](#cdifconceptortermorstring)
 
 ### cdif:platformType
 
-- The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.type: string or cdifConceptOrTerm
+- The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.type: [cdifConceptOrTermOrString](#cdifconceptortermorstring)
 
 ### cdif:source
 
@@ -146,7 +164,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:describedUnitOfMeasure
 
-- The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead. type: cdifConceptOrTerm
+- The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead. type: [cdifConceptOrTerm](#cdifconceptorterm) (no plain string)
 
 ### cdif:qualifies
 
@@ -160,11 +178,12 @@ Distribution-level characterization — properties describing the physical file(
 
 - Specification of the set of valid, meaningful values for a variable. Might be an enumeration/controlled vocabulary, a numeric limit, or constraints on strings - e.g. length, regular expressions. A single SubstantiveValueDomain or object reference to a SubstantiveValueDomain (not an array).
 
-## cdi:SentinelValueDomain, cdi:SubstantiveValueDomain
+## cdif:SentinelValueDomain, cdif:SubstantiveValueDomain
 
 [^ Back to TOC](#table-of-contents)
 
-- value domain specifications are the same except for the @type values cdif:SentinelValueDomain and cdif:SubstantiveValueDomain respectively
+- value domain specifications are the same except for the @type values cdif:SentinelValueDomain and cdif:SubstantiveValueDomain respectively (@type is required)
+- at least one of cdif:takesValuesFrom or cdif:recommendedDataType is required
 
 ### cdif:takesValuesFrom
 
@@ -172,7 +191,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdif:displayLabel
 
-- A human-readable display label for the value domain. type: string        
+- A human-readable display label for the value domain. type: array of string        
 
 ### cdif:recommendedDataType
 
@@ -180,7 +199,7 @@ Distribution-level characterization — properties describing the physical file(
 
 ### cdi:isDescribedBy
 
-- A **cdif:ValueAndConceptDescription** object or reference to a ValueAndConceptDescription. This is a formal description (ranges, patterns, classification level, expressions) of the values this domain admits.
+- A **cdi:ValueAndConceptDescription** object or reference to a ValueAndConceptDescription. This is a formal description (ranges, patterns, classification level, expressions) of the values this domain admits.
 
 ## cdif:EnumerationDomain
 
@@ -188,17 +207,25 @@ Distribution-level characterization — properties describing the physical file(
 
 - A wrapper acting as an extension point to allow a cdif Codelist  to be documented as enumerated value domain.
 
-### cdif:identifier
+### @type
 
-- Identifier for this enumerated (categorical). Type: schema.org Identifier
+- (Required) must contain cdif:EnumerationDomain. type: array of string
+
+### schema:identifier
+
+- Identifier for this enumerated (categorical) domain. Type: schema.org Identifier
 
 ### schema:name
 
 - Label to identify this domain in user interfaces, if different from the Codelist name. type: string
 
+### schema:description
+
+- (Required if no cdif:references) Prose statement of the values this domain admits, so that a domain naming no codelist still says what it enumerates. type: string
+
 ### cdif:references
 
-- a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.
+- (Required unless schema:description is given) a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.
 
 ### cdif:purpose
 
@@ -210,7 +237,7 @@ Distribution-level characterization — properties describing the physical file(
 
 See [cdifCodelistProfile](https://github.com/Cross-Domain-Interoperability-Framework/profile-codelist/blob/main/CDIFCodelistImplementationGuide.md).    A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists.
 
-## cdif:ValueAndConceptDescription
+## cdi:ValueAndConceptDescription
 
 [^ Back to TOC](#table-of-contents)
 
@@ -238,7 +265,7 @@ See [cdifCodelistProfile](https://github.com/Cross-Domain-Interoperability-Frame
 
 ### cdi:maximumValueInclusive
 
-- A string denoting the maximum possible value (including this value). From the W3C  Recommendation "Metadata Vocabulary for Tabular Data" section 5.11.2: "maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model](https://www.w3.org/TR/tabular-metadata/) for details." type: string
+- A string denoting the maximum possible value (including this value). From the W3C  Recommendation "Metadata Vocabulary for Tabular Data" section 5.11.2: "maximum: An atomic property that contains a single number or string that is the maximum valid value (inclusive); equivalent to maxInclusive. The value of this property becomes the maximum annotation for the described datatype. See Value Constraints in [tabular-data-model](https://www.w3.org/TR/tabular-metadata/) for details." type: string
 
 ### cdi:minimumValueExclusive
 
@@ -260,23 +287,23 @@ A named bundle of one or more Statistic value objects for an instance      varia
 
 ### cdif:typeOfStatistic
 
-Controlled-vocabulary entry naming the kind of statistic — e.g. mean, median, count, sum, stdDev. Value is a skos:Concept
+Controlled-vocabulary entry naming the kind of statistic — e.g. mean, median, count, sum, stdDev. Value is a string, object reference, schema:DefinedTerm or skos:Concept ([cdifConceptOrTermOrString](#cdifconceptortermorstring)).
 
-### cdi:Statistic
+### cdi:statistic
 
 Ordered list of Statistic value objects carried by this bundle. Order is significant — consumers MAY rely on array position. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
 
 ### cdi:hasWeight
 
-The InstanceVariable whose values were used as weights when computing the Statistic entries, linked with an object reference (@id-reference).
+The InstanceVariable whose values were used as weights when computing the Statistic entries: a single object reference (@id) to a variable declared in schema:variableMeasured. An inline variable is not permitted.
 
 ### cdif:appliesTo
 
-CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable. 
+CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an array (at least one item) of object references (@id) to InstanceVariables declared in schema:variableMeasured; inline variables are not permitted. 
 
 ### cdif:has_CategoryStatistics
 
-value is an array of **CategoryStatistics** objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle.
+value is an array of inline **[cdi:CategoryStatistics](#cdicategorystatistics)** objects breaking this Statistics bundle down by Category. Each CategoryStatistics carries its own inline Statistic value objects in cdi:statistic; a Statistic value object has no identity, so it cannot be given as an object reference.
 
 ## cdi:CategoryStatistics
 
@@ -286,19 +313,49 @@ Statistics for a specific Category of an instance variable within a data set. Ma
 
 ### cdi:for
 
-The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).
+The Category this CategoryStatistics is for: an inline [cdi:Category](#cdicategory) (cdif:name, cdif:descriptiveText, cdif:definition, cdif:displayLabel) or an object reference.
 
 ### cdif:typeOfStatistic
 
-Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
+Controlled-vocabulary entry naming the kind of statistic. Value is a string, object reference, schema:DefinedTerm or skos:Concept ([cdifConceptOrTermOrString](#cdifconceptortermorstring)).
 
 ### cdi:statistic
 
-Per-category Statistic value objects. In line Statistic instance or object reference.
+Per-category Statistic value objects: an array (at least one item) of inline Statistic value objects. A Statistic has no identity, so it cannot be given as an object reference.
 
 ### cdi:hasWeight
 
-The InstanceVariable whose values were used as weights (an @id-reference).
+The InstanceVariable whose values were used as weights: a single object reference (@id) to a variable declared in schema:variableMeasured. An inline variable is not permitted.
+
+## cdi:Category
+
+[^ Back to TOC](#table-of-contents)
+
+A minimal Category shape used as the target of a CategoryStatistics' cdi:for. CDIF simplifies the DDI-CDI InternationalString / LabelForDisplay / ObjectName valued properties to plain strings in the cdif: namespace.
+
+### @id
+
+- Identifier for this Category. type: string
+
+### @type
+
+- must contain cdi:Category. type: array of string
+
+### cdif:name
+
+- Human-understandable name(s) of the category. type: string or array of string
+
+### cdif:descriptiveText
+
+- Short natural-language account of the category. type: string
+
+### cdif:definition
+
+- Natural-language definition of the category. type: string
+
+### cdif:displayLabel
+
+- Human-readable display label(s). type: array of string
 
 ## cdi:StatisticsCollection
 
@@ -308,21 +365,27 @@ Groups one or more Statistics nodes for an instance variable. A typical use is a
 
 ### cdif:has_Statistics
 
-Array of Statistic value objects carried by this collection (inline or @id-ref). 
+Array (at least one item) of [cdi:Statistics](#cdistatistics) bundles carried by this collection, each inline or an object reference (@id). 
 
 ### cdi:hasWeight
 
-The InstanceVariable whose values were used as weights (an @id-reference).
+The InstanceVariable whose values were used as weights: a single object reference (@id) to a variable declared in schema:variableMeasured. An inline variable is not permitted.
 
 ### cdif:indexedBy
 
-CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index— the collection-level coordinate space. Array of object references.
+CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index— the collection-level coordinate space. Array (at least one item) of object references (@id) to InstanceVariables declared in schema:variableMeasured; inline variables are not permitted.
 
 ## cdifConceptOrTerm
 
 [^ Back to TOC](#table-of-contents)
 
-a data type that can be an object reference, a schema:DefinedTerm, or a skos:Concept as defined in the cdif ConceptScheme profile.
+a data type that can be an object reference, a schema:DefinedTerm, or a skos:Concept as defined in the cdif ConceptScheme profile. A plain string is not permitted. Used by cdif:describedUnitOfMeasure.
+
+## cdifConceptOrTermOrString
+
+[^ Back to TOC](#table-of-contents)
+
+a data type that can be a plain string or a [cdifConceptOrTerm](#cdifconceptorterm) (object reference, schema:DefinedTerm or skos:Concept). The plain string is for legacy or single-word labels not yet bound to a vocabulary. Used by cdif:uses_Concept, cdif:function, cdif:platformType, cdif:physicalDataType and cdif:typeOfStatistic.
 
 ## cdif:PhysicalMapping
 
@@ -343,7 +406,7 @@ a data type that can be an object reference, a schema:DefinedTerm, or a skos:Con
 
 ### cdif:physicalDataType:
 
-- identifier or name for the data type concept; string, object reference or concept
+- identifier or name for the data type concept; string, object reference or concept. type: [cdifConceptOrTermOrString](#cdifconceptortermorstring)
 
 ### cdi:numberPattern:
 
@@ -401,7 +464,7 @@ a data type that can be an object reference, a schema:DefinedTerm, or a skos:Con
 
 ### cdif:displayLabel
 
-- Human-readable text string for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace.
+- Human-readable text string for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace. type: array of string
 
 ## cdif:LocatorMapping
 
