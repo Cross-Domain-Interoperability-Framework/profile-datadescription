@@ -58,7 +58,7 @@ An instance document that includes this profile must declare conformance:
   ]
 }
 ```
-A record conforming to several profiles lists every profile IRI in dcterms:conformsTo.
+A record conforming to several profiles lists every profile IRI in dcterms:conformsTo. A record that uses this module through the DiscoveryDataDescription composite must also declare https://w3id.org/cdif/core/2.0 and https://w3id.org/cdif/discovery/2.0.
 
 schema:variableMeasured is required but may be an empty array. A record whose schema:variableMeasured is non-empty must declare data_description/2.0 conformance as shown above, and each variable must be typed cdi:InstanceVariable.
 
