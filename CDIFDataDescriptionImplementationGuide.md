@@ -25,7 +25,7 @@
   - [cdifConceptOrTerm](#cdifconceptorterm)
   - [cdifConceptOrTermOrString](#cdifconceptortermorstring)
 - [Validation](#validation)
-- [Provenance of the artifacts](#provenance-of-the-artifacts)
+- [Provenance of the artefacts](#provenance-of-the-artefacts)
 
 ## 1. Purpose and scope
 
@@ -38,7 +38,7 @@ This profile is combined with core, discovery and data description profiles in t
 - **doc-discoverydatadescription** — core + discovery + data description.
 - **doc-discoverydatadescriptionstructure** — core + discovery + data description + data-structure (keys, components, foreign keys).
 
-This guide documents the profiles's added constraints; consult those repositories for end-to-end examples.
+This guide documents the profile's added constraints; consult those repositories for end-to-end examples.
 
 ## 2. Conformance
 
@@ -126,7 +126,7 @@ A Data Description record adds the following properties on the root schema:Datas
 
 [^ Back to TOC](#table-of-contents)
 
-Distribution-level characterization — properties describing the physical file(s) on `schema:distribution` (e.g. character set, content size).
+Distribution-level characterisation — properties describing the physical file(s) on `schema:distribution` (e.g. character set, content size).
 
 |property|cardinality|content|
 |-|-|-|
@@ -137,7 +137,7 @@ Distribution-level characterization — properties describing the physical file(
 
 * **Cardinality:** Required if the distribution is also typed `cdi:TabularTextDataSet`, otherwise Optional; Repeatable
 * **Content:** array of [cdif:PhysicalMapping](#cdifphysicalmapping), [cdif:TextMapping](#cdiftextmapping) or [cdif:LocatorMapping](#cdiflocatormapping)
-* **Description:** Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type.
+* **Description:** Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specialisations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type.
 
 **Note on file-size properties.** Earlier drafts defined `cdif:fileSize` / `cdif:fileSizeUofM`; these have been removed. Use `schema:contentSize` (a **string**) on the distribution instead.
 
@@ -159,7 +159,7 @@ A distribution whose @type also contains cdi:TabularTextDataSet is a delimited o
 
 [^ Back to TOC](#table-of-contents)
 
-A distribution whose @type also contains cdi:StructuredDataSet is a structured (hierarchical) document such as XML or JSON. It may carry cdif:encoding, the character encoding / serialization of the document (e.g., utf-8, application/json; type: string). Its fields are located with cdif:LocatorMapping items in cdif:hasPhysicalMapping, or with index-based cdif:PhysicalMapping items.
+A distribution whose @type also contains cdi:StructuredDataSet is a structured (hierarchical) document such as XML or JSON. It may carry cdif:encoding, the character encoding / serialisation of the document (e.g., utf-8, application/json; type: string). Its fields are located with cdif:LocatorMapping items in cdif:hasPhysicalMapping, or with index-based cdif:PhysicalMapping items.
 
 ## cdi:InstanceVariable
 
@@ -202,7 +202,7 @@ A variable the dataset measures: each item of schema:variableMeasured is a cdi:I
 
 * **Cardinality:** Required
 * **Content:** string
-* **Description:** string label associated with the variable in the dataset serialization. The other schema:PropertyValue properties of a variable are described in the [Core profile PropertyValue table](https://github.com/Cross-Domain-Interoperability-Framework/profile-core/blob/main/CDIFCoreImplementationGuide.md#polymorphism-of-propertyvalue).
+* **Description:** string label associated with the variable in the dataset serialisation. The other schema:PropertyValue properties of a variable are described in the [Core profile PropertyValue table](https://github.com/Cross-Domain-Interoperability-Framework/profile-core/blob/main/CDIFCoreImplementationGuide.md#polymorphism-of-propertyvalue).
 
 ### cdif:physicalDataType
 
@@ -244,7 +244,7 @@ A variable the dataset measures: each item of schema:variableMeasured is a cdi:I
 
 * **Cardinality:** Optional
 * **Content:** [cdifConceptOrTermOrString](#cdifconceptortermorstring)
-* **Description:** The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.
+* **Description:** The application or technical system context in which the variable has been realised, typically a statistical processing package or processing environment.
 
 ### cdif:source
 
@@ -405,7 +405,7 @@ A Formal description of a set of values.
 
 * **Cardinality:** Optional
 * **Content:** string
-* **Description:** A description of the value restrictions for this domainin human-readable language.
+* **Description:** A description of the value restrictions for this domain in human-readable language.
 
 ### cdif:formatPattern
 
@@ -485,7 +485,7 @@ A named bundle of one or more Statistic value objects for an instance      varia
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** array of object reference, at least one
-* **Description:** CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an array (at least one item) of object references (@id) to InstanceVariables declared in schema:variableMeasured; inline variables are not permitted. 
+* **Description:** CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarises — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an array (at least one item) of object references (@id) to InstanceVariables declared in schema:variableMeasured; inline variables are not permitted. 
 
 ### cdif:has_CategoryStatistics
 
@@ -787,7 +787,7 @@ python FrameAndValidate.py examples/exampleCdifDataDescription.json --validate \
 
 Validation is **open-world**: properties beyond the profile are permitted.
 
-# Provenance of the artifacts
+# Provenance of the artefacts
 
 [^ Back to TOC](#table-of-contents)
 
