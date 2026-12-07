@@ -1258,7 +1258,31 @@
                                             "schema:additionalType": {
                                               "type": "array",
                                               "items": {
-                                                "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                                "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "$ref": "#/$defs/ObjectReference"
+                                                  },
+                                                  {
+                                                    "$ref": "#/$defs/DefinedTerm"
+                                                  },
+                                                  {
+                                                    "allOf": [
+                                                      {
+                                                        "$ref": "#/$defs/Concept"
+                                                      },
+                                                      {
+                                                        "type": "object",
+                                                        "required": [
+                                                          "@id"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
                                               },
                                               "contains": {
                                                 "type": "object",
@@ -1799,7 +1823,31 @@
                                           "schema:additionalType": {
                                             "type": "array",
                                             "items": {
-                                              "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                              "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "$ref": "#/$defs/ObjectReference"
+                                                },
+                                                {
+                                                  "$ref": "#/$defs/DefinedTerm"
+                                                },
+                                                {
+                                                  "allOf": [
+                                                    {
+                                                      "$ref": "#/$defs/Concept"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "required": [
+                                                        "@id"
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
                                             },
                                             "contains": {
                                               "type": "object",
