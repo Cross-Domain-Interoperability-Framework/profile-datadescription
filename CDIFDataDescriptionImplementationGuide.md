@@ -101,14 +101,14 @@ A Data Description record adds the following properties on the root schema:Datas
 |property|cardinality|content|
 |-|-|-|
 |`schema:variableMeasured`|**Required**, repeatable|array of [cdi:InstanceVariable](#cdiinstancevariable) (may be empty)|
-|`cdif:has_PrimaryKey`|Optional|inline cdif:Key or object reference|
+|`cdif:has_PrimaryKey`|Optional|inline cdif:PrimaryKey or object reference|
 |`cdif:statistics`|Optional, repeatable|array of [cdi:Statistics](#cdistatistics), [cdi:CategoryStatistics](#cdicategorystatistics) or [cdi:StatisticsCollection](#cdistatisticscollection), inline or object reference|
 
 ### cdif:has_PrimaryKey
 
 * **Cardinality:** Optional
-* **Content:** inline cdif:Key or object reference
-* **Description:** the value is an object reference to a cdif:Key, or an inline cdif:Key. The cdif:Key is an ordered set of cdi:InstanceVariables that uniquely identify a data instance. Each variable is named by a cdi:ComponentPosition wrapper carrying cdi:indexes (an `@id` reference to the variable -- an inline variable definition is **not** permitted) and cdi:value (the 1-based position in the key, default `1`). The cdif:Key object is a profile of the canonical DDI-CDI PrimaryKey structure. The DataStructure profile uses the same cdif:Key for its primary and foreign keys, but there the referenced variables are RepresentedVariables rather than InstanceVariables.
+* **Content:** inline cdif:PrimaryKey or object reference
+* **Description:** the value is an object reference to a cdif:PrimaryKey, or an inline cdif:PrimaryKey. The cdif:PrimaryKey is an ordered set of cdi:InstanceVariables that uniquely identify a data instance. Each variable is named by a cdi:ComponentPosition wrapper carrying cdi:indexes (an `@id` reference to the variable -- an inline variable definition is **not** permitted) and cdi:value (the 1-based position in the key, default `1`). The cdif:PrimaryKey object is a profile of the canonical DDI-CDI PrimaryKey structure. The DataStructure profile uses the same cdif:PrimaryKey for its primary and foreign keys, but there the referenced variables are RepresentedVariables rather than InstanceVariables.
 
 ### cdif:statistics
 

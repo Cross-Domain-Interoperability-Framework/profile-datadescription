@@ -69,7 +69,7 @@
                 "type": "string"
               },
               "contains": {
-                "const": "cdif:Key"
+                "const": "cdif:PrimaryKey"
               },
               "minItems": 1
             },
@@ -79,7 +79,7 @@
             },
             "cdif:isComposedOf": {
               "type": "array",
-              "description": "Ordered list of cdi:ComponentPosition wrappers. Each wrapper carries cdi:indexes (an @id-reference to a cdi:InstanceVariable declared elsewhere in the dataset) and cdi:value (the 1-based integer position in the key).",
+              "description": "Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset) and 'cdi:value' (the 1-based integer position in the key).",
               "items": {
                 "type": "object",
                 "description": "ComponentPosition wrapper indexing one variable's position in the key.",
@@ -100,7 +100,7 @@
                   },
                   "cdi:indexes": {
                     "$ref": "#/$defs/ObjectReference",
-                    "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a cdi:InstanceVariable in schema:variableMeasured; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way: a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
+                    "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way- a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
                   },
                   "cdi:value": {
                     "type": "integer",
@@ -125,10 +125,10 @@
         },
         {
           "$ref": "#/$defs/ObjectReference",
-          "description": "object reference via URI or URI fragment to a cdif:Key defined elsewhere in the same document"
+          "description": "object reference via URI or URI fragment to a cdif:PrimaryKey defined elsewhere in the same document"
         }
       ],
-      "description": "Primary key of the dataset: a cdif:Key whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
+      "description": "Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
     },
     "cdif:statistics": {
       "type": "array",
