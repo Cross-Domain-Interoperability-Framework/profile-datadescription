@@ -43,7 +43,7 @@
         "temperature"
       ],
       "cdif:definition": "Air temperature measurement.",
-      "cdi:takesSubstantiveValuesFrom": {
+      "cdif:takesSubstantiveValuesFrom": {
         "@id": "ex:value-domain/decimal"
       }
     }

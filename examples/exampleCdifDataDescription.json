@@ -85,7 +85,7 @@
       "schema:url": "https://example.org/datasets/ocean-temp-2025/variables/sea_water_temperature",
       "schema:identifier": "ex:dataset/oceanTemp2025/var/seaWaterTemp",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "sea_water_temperature"
@@ -101,8 +101,8 @@
         "schema:identifier": "http://qudt.org/vocab/unit/DEG_C",
         "schema:inDefinedTermSet": "http://qudt.org/vocab/unit/"
       },
-      "cdi:simpleUnitOfMeasure": "Cel",
-      "cdif:uses_Concept": [
+      "cdif:simpleUnitOfMeasure": "Cel",
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/"
         },
@@ -138,7 +138,7 @@
       "schema:minValue": 0,
       "schema:maxValue": 5000,
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Dimension",
       "cdif:name": [
         "measurement_depth"
@@ -146,7 +146,7 @@
       "cdif:displayLabel": [
         "Measurement Depth"
       ],
-      "cdi:simpleUnitOfMeasure": "m"
+      "cdif:simpleUnitOfMeasure": "m"
     },
     {
       "@id": "ex:dataset/oceanTemp2025/var/stationId",
@@ -160,7 +160,7 @@
         "station_id"
       ],
       "cdif:physicalDataType": "xsd:string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:name": [
         "station_id"
@@ -179,7 +179,7 @@
         "qc_flag"
       ],
       "cdif:physicalDataType": "xsd:integer",
-      "cdi:intendedDataType": "xsd:integer",
+      "cdif:hasIntendedDataType": "xsd:integer",
       "cdif:role": "Attribute",
       "cdif:name": [
         "qc_flag"
@@ -224,24 +224,24 @@
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "1.2 MB",
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:skipRows": 0,
-      "cdi:skipBlankRows": true,
-      "cdi:commentPrefix": "#",
-      "cdi:quoteCharacter": "\"",
-      "cdi:trim": "Both",
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:skipRows": 0,
+      "cdif:skipBlankRows": true,
+      "cdif:commentPrefix": "#",
+      "cdif:quoteCharacter": "\"",
+      "cdif:trim": "Both",
       "cdif:hasPhysicalMapping": [
         {
           "cdif:index": 0,
           "cdif:physicalDataType": "String",
-          "cdi:length": 20,
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:length": 20,
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/stationId"
           }
         },
@@ -249,11 +249,11 @@
           "cdif:index": 1,
           "cdif:physicalDataType": "Numeric",
           "cdif:format": "0.0",
-          "cdi:scale": 1,
-          "cdi:decimalPositions": 1,
-          "cdi:nullSequence": "-999.9",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:scale": 1,
+          "cdif:decimalPositions": 1,
+          "cdif:nullSequence": "-999.9",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/measurementDepth"
           }
         },
@@ -261,30 +261,30 @@
           "cdif:index": 2,
           "cdif:physicalDataType": "Numeric",
           "cdif:format": "0.00",
-          "cdi:scale": 2,
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "-999.99",
-          "cdi:defaultValue": "NaN",
-          "cdi:minimumLength": 1,
-          "cdi:maximumLength": 10,
-          "cdi:isRequired": false,
-          "cdif:formats_InstanceVariable": {
+          "cdif:scale": 2,
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "-999.99",
+          "cdif:defaultValue": "NaN",
+          "cdif:minimumLength": 1,
+          "cdif:maximumLength": 10,
+          "cdif:isRequired": false,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/seaWaterTemp"
           }
         },
         {
           "cdif:index": 3,
           "cdif:physicalDataType": "Integer",
-          "cdi:isRequired": false,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": false,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/qcFlag"
           }
         },
         {
           "cdif:index": 4,
           "cdif:physicalDataType": "String",
-          "cdi:isRequired": false,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": false,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/sourceCruise"
           }
         }
@@ -301,23 +301,23 @@
       "schema:encodingFormat": [
         "application/x-netcdf"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "240.0 MB",
       "cdif:hasPhysicalMapping": [
         {
           "cdif:physicalDataType": "float32",
-          "cdi:locator": "/measurements/seaWaterTemperature",
-          "cdi:nullSequence": "NaN",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:locator": "/measurements/seaWaterTemperature",
+          "cdif:nullSequence": "NaN",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/seaWaterTemp"
           }
         },
         {
           "cdif:physicalDataType": "float32",
-          "cdi:locator": "/coordinates/depth",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:locator": "/coordinates/depth",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:dataset/oceanTemp2025/var/measurementDepth"
           }
         }
