@@ -16,7 +16,6 @@
   - [cdi:ValueAndConceptDescription](#cdivalueandconceptdescription)
   - [cdi:Statistics](#cdistatistics)
   - [cdi:CategoryStatistics](#cdicategorystatistics)
-  - [cdi:Category](#cdicategory)
   - [cdi:StatisticsCollection](#cdistatisticscollection)
   - [cdif:PhysicalMapping](#cdifphysicalmapping)
   - [cdif:TextMapping](#cdiftextmapping)
@@ -60,7 +59,7 @@ An instance document that includes this profile must declare conformance:
 ```
 A record conforming to several profiles lists every profile IRI in dcterms:conformsTo. A record that uses this module through the DiscoveryDataDescription composite must also declare https://w3id.org/cdif/core/2.0 and https://w3id.org/cdif/discovery/2.0.
 
-schema:variableMeasured is required but may be an empty array. A record whose schema:variableMeasured is non-empty must declare data_description/2.0 conformance as shown above, and each variable must be typed cdi:InstanceVariable.
+schema:variableMeasured is required. A record that declares data_description/2.0 conformance, as shown above, describes at least one variable, and a record whose schema:variableMeasured is non-empty must declare it. Each variable must be typed cdi:InstanceVariable.
 
 See also [graphical presentation of Data Description Profile](https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/cdif-uml-model/CDIFDataDescription/index.html)
 
@@ -84,7 +83,6 @@ The profile adds properties to two classes defined by the Core profile, `schema:
 |[cdi:ValueAndConceptDescription](#cdivalueandconceptdescription)|`cdi:ValueAndConceptDescription`|A formal description of a set of values. The value of `cdif:isDescribedBy` on a value domain.|
 |[cdi:Statistics](#cdistatistics)|`cdi:Statistics`|A bundle of Statistic value objects.|
 |[cdi:CategoryStatistics](#cdicategorystatistics)|`cdi:CategoryStatistics`|Statistics for one Category of a variable.|
-|[cdi:Category](#cdicategory)|`cdi:Category`|The category a CategoryStatistics is for.|
 |[cdi:StatisticsCollection](#cdistatisticscollection)|`cdi:StatisticsCollection`|A group of Statistics nodes.|
 |[cdif:PhysicalMapping](#cdifphysicalmapping)|`cdif:PhysicalMapping`|How one variable is represented in a distribution. The item type of `cdif:hasPhysicalMapping`.|
 |[cdif:TextMapping](#cdiftextmapping)|`cdif:TextMapping`|A physical mapping for delimited or fixed-width text.|
@@ -100,7 +98,7 @@ A Data Description record adds the following properties on the root schema:Datas
 
 |property|cardinality|content|
 |-|-|-|
-|`schema:variableMeasured`|**Required**, repeatable|array of [cdi:InstanceVariable](#cdiinstancevariable) (may be empty)|
+|`schema:variableMeasured`|**Required**, repeatable|array of [cdi:InstanceVariable](#cdiinstancevariable) (at least one when the record declares data_description/2.0)|
 |`cdif:hasPrimaryKey`|Optional|inline cdif:PrimaryKey or object reference|
 |`cdif:statistics`|Optional, repeatable|array of [cdi:Statistics](#cdistatistics), [cdi:CategoryStatistics](#cdicategorystatistics) or [cdi:StatisticsCollection](#cdistatisticscollection), inline or object reference|
 
@@ -119,7 +117,7 @@ A Data Description record adds the following properties on the root schema:Datas
 ### schema:variableMeasured
 
 * **Cardinality:** Required, Repeatable
-* **Content:** array of [cdi:InstanceVariable](#cdiinstancevariable) (may be empty)
+* **Content:** array of [cdi:InstanceVariable](#cdiinstancevariable) (at least one when the record declares data_description/2.0)
 * **Description:** The DataDescription profile add **cdi:InstanceVariable** as a type for the schema:variableMeasured property. If the DataDescription profile is composed with the Discovery profile, the schema @type will include both schema:PropertyValue and cdi:InstanceVariable. 
 
 ## schema:DataDownload
@@ -501,7 +499,7 @@ Statistics for a specific Category of an instance variable within a data set. Ma
 
 |property|cardinality|content|
 |-|-|-|
-|`cdif:for`|**Required**|[cdi:Category](#cdicategory) or object reference|
+|`cdif:for`|**Required**|string, schema:DefinedTerm, skos:Concept or object reference ([cdifConceptOrTermOrString](#cdifconceptortermorstring))|
 |`cdif:statistic`|**Required**, repeatable|array of Statistic value objects, at least one|
 |`cdif:typeOfStatistic`|Optional|[cdifConceptOrTermOrString](#cdifconceptortermorstring)|
 |`cdif:hasWeight`|Optional|object reference|
@@ -509,8 +507,8 @@ Statistics for a specific Category of an instance variable within a data set. Ma
 ### cdif:for
 
 * **Cardinality:** Required
-* **Content:** [cdi:Category](#cdicategory) or object reference
-* **Description:** The Category this CategoryStatistics is for: an inline [cdi:Category](#cdicategory) (cdif:name, cdif:descriptiveText, cdif:definition, cdif:displayLabel) or an object reference.
+* **Content:** string, schema:DefinedTerm, skos:Concept or object reference ([cdifConceptOrTermOrString](#cdifconceptortermorstring))
+* **Description:** The category this CategoryStatistics is for: a string, a defined term, a `skos:Concept`, or an `@id` reference to one.
 
 ### cdif:typeOfStatistic
 
@@ -529,57 +527,6 @@ Statistics for a specific Category of an instance variable within a data set. Ma
 * **Cardinality:** Optional
 * **Content:** object reference
 * **Description:** The InstanceVariable whose values were used as weights: a single object reference (@id) to a variable declared in schema:variableMeasured. An inline variable is not permitted.
-
-## cdi:Category
-
-[^ Back to TOC](#table-of-contents)
-
-A minimal Category shape used as the target of a CategoryStatistics' cdif:for. CDIF simplifies the DDI-CDI InternationalString / LabelForDisplay / ObjectName valued properties to plain strings in the cdif: namespace.
-
-|property|cardinality|content|
-|-|-|-|
-|`@id`|Optional|string|
-|`@type`|Optional, repeatable|array of string|
-|`cdif:name`|Optional, repeatable|string or array of string|
-|`cdif:descriptiveText`|Optional|string|
-|`cdif:definition`|Optional|string|
-|`cdif:displayLabel`|Optional, repeatable|array of string|
-
-### @id
-
-* **Cardinality:** Optional
-* **Content:** string
-* **Description:** Identifier for this Category.
-
-### @type
-
-* **Cardinality:** Optional, Repeatable
-* **Content:** array of string
-* **Description:** must contain cdi:Category.
-
-### cdif:name
-
-* **Cardinality:** Optional, Repeatable
-* **Content:** string or array of string
-* **Description:** Human-understandable name(s) of the category.
-
-### cdif:descriptiveText
-
-* **Cardinality:** Optional
-* **Content:** string
-* **Description:** Short natural-language account of the category.
-
-### cdif:definition
-
-* **Cardinality:** Optional
-* **Content:** string
-* **Description:** Natural-language definition of the category.
-
-### cdif:displayLabel
-
-* **Cardinality:** Optional, Repeatable
-* **Content:** array of string
-* **Description:** Human-readable display label(s).
 
 ## cdi:StatisticsCollection
 
