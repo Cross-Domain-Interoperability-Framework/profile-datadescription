@@ -92,7 +92,7 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
             sh:hasValue <https://w3id.org/cdif/data_description/2.0> ;
             sh:message "Metadata record must declare conformance to the CDIF data description profile (https://w3id.org/cdif/data_description/2.0)" ;
             sh:path dcterms:conformsTo ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
             PREFIX schema: <http://schema.org/>
@@ -101,7 +101,8 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
                 ?this a schema:Dataset ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
-                ?resource a schema:Dataset .
+                ?resource a schema:Dataset ;
+                          schema:variableMeasured ?variable .
             }
         """ ] .
 
@@ -493,7 +494,7 @@ cdifd:catalogRecordNotAClassShape a sh:NodeShape ;
     sh:targetClass dcat:CatalogRecord .
 
 cdifd:cdifCategoryStatisticShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdif:for reference to the Category it applies to." ;
+    sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdif:for value naming its category." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/for> ;
             sh:severity sh:Violation ],
@@ -707,6 +708,21 @@ cdifd:datasetScopeStatisticsShape a sh:NodeShape ;
             SELECT ?this
             WHERE {
               ?dataset cdif:statistics ?this .
+            }
+        """ ] .
+
+cdifd:declaredDataDescriptionHasVariableShape a sh:NodeShape ;
+    sh:property [ sh:message "A record that declares the CDIF data description profile must describe at least one variable in schema:variableMeasured." ;
+            sh:minCount 1 ;
+            sh:path schema:variableMeasured ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            SELECT DISTINCT ?this WHERE {
+                ?record dcterms:conformsTo <https://w3id.org/cdif/data_description/2.0> .
+                { ?record schema:about ?this } UNION { ?this schema:subjectOf ?record }
+                ?this a schema:Dataset .
             }
         """ ] .
 
