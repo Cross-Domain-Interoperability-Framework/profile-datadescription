@@ -1,7 +1,7 @@
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/",
     "cdif": "https://w3id.org/cdif/",
