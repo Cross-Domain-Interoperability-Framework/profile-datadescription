@@ -39,9 +39,6 @@
       ],
       "@id": "ex:var/temperature",
       "schema:name": "temperature",
-      "cdif:name": [
-        "temperature"
-      ],
       "cdif:definition": "Air temperature measurement.",
       "cdif:takesSubstantiveValuesFrom": {
         "@id": "ex:value-domain/decimal"

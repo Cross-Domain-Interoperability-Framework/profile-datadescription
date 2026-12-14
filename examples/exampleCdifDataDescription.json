@@ -87,9 +87,6 @@
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
-      "cdif:name": [
-        "sea_water_temperature"
-      ],
       "cdif:displayLabel": [
         "Sea Water Temperature"
       ],
@@ -140,9 +137,6 @@
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Dimension",
-      "cdif:name": [
-        "measurement_depth"
-      ],
       "cdif:displayLabel": [
         "Measurement Depth"
       ],
@@ -162,9 +156,6 @@
       "cdif:physicalDataType": "xsd:string",
       "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
-      "cdif:name": [
-        "station_id"
-      ],
       "schema:identifier": "ex:dataset/oceanTemp2025/var/stationId"
     },
     {
@@ -181,9 +172,6 @@
       "cdif:physicalDataType": "xsd:integer",
       "cdif:hasIntendedDataType": "xsd:integer",
       "cdif:role": "Attribute",
-      "cdif:name": [
-        "qc_flag"
-      ],
       "cdif:displayLabel": [
         "QC flag"
       ],
@@ -204,9 +192,6 @@
       ],
       "cdif:physicalDataType": "xsd:string",
       "cdif:role": "ReferenceVariable",
-      "cdif:name": [
-        "source_cruise"
-      ],
       "cdif:displayLabel": [
         "Source Cruise"
       ]

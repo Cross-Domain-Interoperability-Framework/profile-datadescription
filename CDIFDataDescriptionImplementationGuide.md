@@ -180,7 +180,7 @@ A variable the dataset measures: each item of schema:variableMeasured is a cdi:I
 |`cdif:platformType`|Optional|[cdifConceptOrTermOrString](#cdifconceptortermorstring)|
 |`cdif:source`|Optional|string or object reference|
 |`cdif:isDescribedByStatisticsCollection`|Optional|**cdi:StatisticsCollection** or object reference|
-|`cdif:describedUnitOfMeasure`|Optional|[cdifConceptOrTerm](#cdifconceptorterm) (no plain string)|
+|`cdif:describedUnitOfMeasure`|Optional|string, object reference, DefinedTerm, or skos:Concept|
 |`cdif:takesSentinelValuesFrom`|Optional, repeatable|array of SentinelValueDomain or object reference to a SentinelValue Domain|
 |`cdif:takesSubstantiveValuesFrom`|Optional|SubstantiveValueDomain or object reference to a SubstantiveValueDomain (not an array)|
 
@@ -259,7 +259,7 @@ A variable the dataset measures: each item of schema:variableMeasured is a cdi:I
 ### cdif:describedUnitOfMeasure
 
 * **Cardinality:** Optional
-* **Content:** [cdifConceptOrTerm](#cdifconceptorterm) (no plain string)
+* **Content:** string, object reference, DefinedTerm, or skos:Concept
 * **Description:** The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead.
 
 ### cdif:qualifies
@@ -291,7 +291,7 @@ A variable the dataset measures: each item of schema:variableMeasured is a cdi:I
 |-|-|-|
 |`cdif:takesValuesFrom`|Choice-at least one of cdif:takesValuesFrom, cdif:recommendedDataType is required|[cdif:EnumerationDomain](#cdifenumerationdomain) or object reference|
 |`cdif:recommendedDataType`|Choice-at least one of cdif:takesValuesFrom, cdif:recommendedDataType is required; repeatable|array of xsdDataTypes|
-|`cdif:displayLabel`|Optional, repeatable|array of string|
+|`cdif:displayLabel`|Optional, repeatable|array of: string or language-tagged value (`@value` with `@language`)|
 |`cdif:isDescribedBy`|Optional|[cdi:ValueAndConceptDescription](#cdivalueandconceptdescription) or object reference|
 
 ### cdif:takesValuesFrom
@@ -303,7 +303,7 @@ A variable the dataset measures: each item of schema:variableMeasured is a cdi:I
 ### cdif:displayLabel
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Content:** array of: string or language-tagged value (`@value` with `@language`)
 * **Description:** A human-readable display label for the value domain.
 
 ### cdif:recommendedDataType
@@ -662,7 +662,7 @@ Physical mapping for a variable in a delimited or fixed-width text dataset. Exte
 |`cdif:length`|Optional|integer|
 |`cdif:defaultDecimalSeparator`|Optional|string|
 |`cdif:defaultDigitGroupSeparator`|Optional|string|
-|`cdif:displayLabel`|Optional, repeatable|array of string|
+|`cdif:displayLabel`|Optional, repeatable|array of: string or language-tagged value (`@value` with `@language`)|
 
 ### cdif:length
 
@@ -685,7 +685,7 @@ Physical mapping for a variable in a delimited or fixed-width text dataset. Exte
 ### cdif:displayLabel
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Content:** array of: string or language-tagged value (`@value` with `@language`)
 * **Description:** Human-readable text string for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace.
 
 ## cdif:LocatorMapping
