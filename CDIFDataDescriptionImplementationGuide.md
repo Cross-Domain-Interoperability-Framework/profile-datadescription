@@ -451,7 +451,7 @@ A Formal description of a set of values.
 
 [^ Back to TOC](#table-of-contents)
 
-A named bundle of one or more Statistic value objects for an instance      variable, optionally weighted, optionally broken down by Category.
+A named bundle of one or more Statistic value objects for an instance      variable, optionally weighted. A per-category result is a [cdi:CategoryStatistics](#cdicategorystatistics), which sits beside the Statistics in the same [cdi:StatisticsCollection](#cdistatisticscollection).
 
 |property|cardinality|content|
 |-|-|-|
@@ -459,7 +459,6 @@ A named bundle of one or more Statistic value objects for an instance      varia
 |`cdif:typeOfStatistic`|Optional|[cdifConceptOrTermOrString](#cdifconceptortermorstring)|
 |`cdif:hasWeight`|Optional|object reference|
 |`cdif:appliesTo`|Optional, repeatable|array of object reference, at least one|
-|`cdif:hasCategoryStatistics`|Optional, repeatable|array of [cdi:CategoryStatistics](#cdicategorystatistics)|
 
 ### cdif:typeOfStatistic
 
@@ -485,17 +484,11 @@ A named bundle of one or more Statistic value objects for an instance      varia
 * **Content:** array of object reference, at least one
 * **Description:** CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarises — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an array (at least one item) of object references (@id) to InstanceVariables declared in schema:variableMeasured; inline variables are not permitted. 
 
-### cdif:hasCategoryStatistics
-
-* **Cardinality:** Optional, Repeatable
-* **Content:** array of [cdi:CategoryStatistics](#cdicategorystatistics)
-* **Description:** value is an array of inline **[cdi:CategoryStatistics](#cdicategorystatistics)** objects breaking this Statistics bundle down by Category. Each CategoryStatistics carries its own inline Statistic value objects in cdif:statistic; a Statistic value object has no identity, so it cannot be given as an object reference.
-
 ## cdi:CategoryStatistics
 
 [^ Back to TOC](#table-of-contents)
 
-Statistics for a specific Category of an instance variable within a data set. Maps a **Statistic** value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+Statistics for a specific Category of an instance variable within a data set. A specialization of [cdi:Statistics](#cdistatistics): it has every Statistics property and adds `cdif:for`. It is a member of a [cdi:StatisticsCollection](#cdistatisticscollection), beside the Statistics bundles. Maps a **Statistic** value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
 
 |property|cardinality|content|
 |-|-|-|
@@ -503,6 +496,7 @@ Statistics for a specific Category of an instance variable within a data set. Ma
 |`cdif:statistic`|**Required**, repeatable|array of Statistic value objects, at least one|
 |`cdif:typeOfStatistic`|Optional|[cdifConceptOrTermOrString](#cdifconceptortermorstring)|
 |`cdif:hasWeight`|Optional|object reference|
+|`cdif:appliesTo`|Optional, repeatable|array of object reference, at least one|
 
 ### cdif:for
 
@@ -528,23 +522,29 @@ Statistics for a specific Category of an instance variable within a data set. Ma
 * **Content:** object reference
 * **Description:** The InstanceVariable whose values were used as weights: a single object reference (@id) to a variable declared in schema:variableMeasured. An inline variable is not permitted.
 
+### cdif:appliesTo
+
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of object reference, at least one
+* **Description:** CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this CategoryStatistics summarises — the "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an array (at least one item) of object references (@id) to InstanceVariables declared in schema:variableMeasured; inline variables are not permitted. 
+
 ## cdi:StatisticsCollection
 
 [^ Back to TOC](#table-of-contents)
 
-Groups one or more Statistics nodes for an instance variable. A typical use is a dataset-level collection holding row-count / mean / stddev Statistics for each measured variable.
+Groups one or more Statistics or CategoryStatistics nodes for an instance variable. A typical use is a dataset-level collection holding row-count / mean / stddev Statistics for each measured variable.
 
 |property|cardinality|content|
 |-|-|-|
-|`cdif:hasStatistics`|**Required**, repeatable|array of [cdi:Statistics](#cdistatistics) or object reference, at least one|
+|`cdif:hasStatistics`|**Required**, repeatable|array of [cdi:Statistics](#cdistatistics), [cdi:CategoryStatistics](#cdicategorystatistics) or object reference, at least one|
 |`cdif:hasWeight`|Optional|object reference|
 |`cdif:indexedBy`|Optional, repeatable|array of object reference, at least one|
 
 ### cdif:hasStatistics
 
 * **Cardinality:** Required, Repeatable
-* **Content:** array of [cdi:Statistics](#cdistatistics) or object reference, at least one
-* **Description:** Array (at least one item) of [cdi:Statistics](#cdistatistics) bundles carried by this collection, each inline or an object reference (@id). 
+* **Content:** array of [cdi:Statistics](#cdistatistics), [cdi:CategoryStatistics](#cdicategorystatistics) or object reference, at least one
+* **Description:** Array (at least one item) of [cdi:Statistics](#cdistatistics) bundles and [cdi:CategoryStatistics](#cdicategorystatistics) nodes carried by this collection, each inline or an object reference (@id). 
 
 ### cdif:hasWeight
 
