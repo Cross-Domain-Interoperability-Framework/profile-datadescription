@@ -24,7 +24,7 @@ Source profile dir: `metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifDa
 
 - `schema:contentSize` is a **string**.
 - A variable (`cdi:InstanceVariable` on `schema:variableMeasured`) carries `cdif:physicalDataType` as an **array**; on a physical mapping it is a plain **string**. `FrameAndValidate.py` handles this dual-context wrapping.
-- Catalog record `dcterms:conformsTo` must include `core/1.0`, `discovery/1.0`, and `data_description/1.0`.
+- Catalog record `dcterms:conformsTo` must include `core/2.0`, `discovery/2.0`, and `data_description/2.0`.
 - Never strip unknown properties — validation is open-world.
 
 ## Validation
