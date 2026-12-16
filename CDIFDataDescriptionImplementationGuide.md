@@ -566,6 +566,7 @@ Defines implementation-specific properties for the representation of a variable 
 
 |property|cardinality|content|
 |-|-|-|
+|`@type`|**Required**, Repeatable|string.uri; the list must include `cdif:PhysicalMapping`, `cdif:TextMapping` or `cdif:LocatorMapping`|
 |`cdif:index`|Required if `@type` contains `cdif:TextMapping`, otherwise Optional|integer, minimum 0|
 |`cdif:format`|Optional|string|
 |`cdif:physicalDataType`|Optional|[cdifConceptOrTermOrString](#cdifconceptortermorstring)|
@@ -578,6 +579,12 @@ Defines implementation-specific properties for the representation of a variable 
 |`cdif:maximumLength`|Optional|integer|
 |`cdif:isRequired`|Optional|boolean|
 |`cdif:formatsInstanceVariable`|Optional|object reference|
+
+### @type
+
+* **Cardinality:** Required, Repeatable
+* **Content:** string.uri; the list must include `cdif:PhysicalMapping`, `cdif:TextMapping` or `cdif:LocatorMapping`
+* **Description:** Type of the mapping. A column of a delimited or fixed-width text file is a `cdif:TextMapping`; a field located by a path in a structured file is a `cdif:LocatorMapping`; any other mapping is a `cdif:PhysicalMapping`.
 
 ### cdif:index
 
